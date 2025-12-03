@@ -13,6 +13,7 @@ import {
   PlantArticleStructuredData, 
   FAQStructuredData,
   HowToStructuredData,
+  PlantProductStructuredData,
 } from "@/components/StructuredData";
 import { RakutenProductsSection } from "@/components/RakutenProductsSection";
 import { BarChart3, Droplet, Sun, Thermometer, DollarSign, Sparkles, Flower2, Sprout, AlertTriangle, Leaf, Home as HomeIcon, MapPin } from "lucide-react";
@@ -37,19 +38,41 @@ export async function generateMetadata({
   
   if (!plant) {
     return {
-      title: "植物が見つかりません | Leafit",
+      title: "植物が見つかりません | GreenFit",
     };
   }
 
+  const baseUrl = 'https://greenfit.app';
+  const pageUrl = `${baseUrl}/plants/${slug}`;
+
   return {
-    title: `${plant.name}の育て方 | Leafit 植物図鑑`,
+    title: `${plant.name}の育て方 - 初心者でも安心の完全ガイド`,
     description: content.metaDescription,
     keywords: content.keywords,
+    authors: [{ name: 'GreenFit編集部' }],
     openGraph: {
-      title: `${plant.name}の育て方 | Leafit`,
+      title: `${plant.name}の育て方 | GreenFit`,
       description: content.metaDescription,
       type: "article",
+      url: pageUrl,
+      siteName: 'GreenFit',
+      images: plant.imageUrl ? [
+        {
+          url: plant.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${plant.name}の写真`,
+        }
+      ] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${plant.name}の育て方`,
+      description: content.metaDescription,
       images: plant.imageUrl ? [plant.imageUrl] : [],
+    },
+    alternates: {
+      canonical: pageUrl,
     },
   };
 }
@@ -102,6 +125,11 @@ export default async function PlantDetailPage({
       <PlantArticleStructuredData
         plantName={plant.name}
         description={content.metaDescription}
+        imageUrl={plant.imageUrl}
+      />
+      <PlantProductStructuredData
+        plantName={plant.name}
+        description={plant.description}
         imageUrl={plant.imageUrl}
       />
       <FAQStructuredData faqs={content.faq} />

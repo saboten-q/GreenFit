@@ -2,7 +2,7 @@ import Link from "next/link";
 import { plantDatabase } from "@/lib/plant-database";
 import { generateSlug } from "@/lib/plant-content";
 import type { Metadata } from "next";
-import { Leaf, Sun, Droplet } from "lucide-react";
+import { Leaf, Sun, Droplet, Search } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "植物図鑑 | Leafit - 全50種類の観葉植物",
@@ -48,6 +48,15 @@ export default function PlantsPage() {
           <p className="text-gray-600 text-lg mb-6">
             全50種類の観葉植物の育て方を詳しく解説
           </p>
+          
+          {/* 検索リンク */}
+          <Link
+            href="/plants/search"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition font-semibold shadow-lg"
+          >
+            <Search className="w-5 h-5" />
+            植物を検索・フィルター
+          </Link>
         </div>
 
         {/* 初心者向け */}

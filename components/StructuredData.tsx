@@ -156,3 +156,139 @@ export function HowToStructuredData({
   );
 }
 
+// 植物の商品スキーマ
+export function PlantProductStructuredData({
+  plantName,
+  description,
+  imageUrl,
+  minPrice = 1000,
+  maxPrice = 5000,
+  ratingValue = 4.5,
+  reviewCount = 50,
+}: {
+  plantName: string;
+  description: string;
+  imageUrl?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  ratingValue?: number;
+  reviewCount?: number;
+}) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": plantName,
+    "description": description,
+    "image": imageUrl || `https://greenfit.app/images/plants/${plantName}.jpg`,
+    "brand": {
+      "@type": "Brand",
+      "name": "Various"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": ratingValue.toString(),
+      "reviewCount": reviewCount.toString(),
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "JPY",
+      "lowPrice": minPrice.toString(),
+      "highPrice": maxPrice.toString(),
+      "offerCount": reviewCount.toString(),
+      "availability": "https://schema.org/InStock"
+    }
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+    />
+  );
+}
+
+// ブログ記事用スキーマ
+export function BlogPostStructuredData({
+  title,
+  description,
+  imageUrl,
+  datePublished,
+  dateModified,
+  author = "GreenFit編集部",
+  categoryName,
+}: {
+  title: string;
+  description: string;
+  imageUrl: string;
+  datePublished: string;
+  dateModified: string;
+  author?: string;
+  categoryName?: string;
+}) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": title,
+    "description": description,
+    "image": imageUrl,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
+    "author": {
+      "@type": "Person",
+      "name": author
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GreenFit",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://greenfit.app/logo.png"
+      }
+    },
+    ...(categoryName && {
+      "articleSection": categoryName
+    })
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+    />
+  );
+}
+
+// ローカルビジネス用（将来的に実店舗展開する場合）
+export function LocalBusinessStructuredData({
+  name = "GreenFit",
+  address,
+  telephone,
+}: {
+  name?: string;
+  address?: string;
+  telephone?: string;
+}) {
+  if (!address) return null;
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": name,
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "JP",
+      "addressLocality": address
+    },
+    ...(telephone && { "telephone": telephone })
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+    />
+  );
+}
+
